@@ -28,7 +28,7 @@ config = RAGnarokConfig(
 
 rag = RAGnarok(config)
 
-content = rag.extract("https://developers.facebook.com/docs/", depth=2, save_checkpoint=True)
+content = rag.extract("https://arxiv.org/abs/2403.10131", depth=0, save_checkpoint=True)
 all_chunks = []
 
 for item in content:
