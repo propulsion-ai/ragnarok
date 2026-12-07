@@ -68,6 +68,12 @@ class MilvusVectorStore(BaseVectorStore):
             dimension=self.config.get("dimension", 768),
         )
 
+    def search(self, query_vector: List[float], k: int = 5) -> List[EmbeddingOutput]:
+        return super().search(query_vector, k)
+
+    def delete(self, ids: List[str]) -> None:
+        return super().delete(ids)
+
     def insert(self, embeddings: List[EmbeddingOutput] = None) -> List[VectorStoreOutput]:
         result = []
         try:
